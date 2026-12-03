@@ -325,13 +325,14 @@ a {
 }
 
 .project-title {
-  max-width: 800px;
+  max-width: none;
   margin: 0;
   font-family: var(--display);
-  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  font-size: clamp(1rem, 5vw, 4.5rem);
   font-weight: 700;
   letter-spacing: -0.065em;
   line-height: 1.05;
+  white-space: nowrap;
 }
 
 .project-brand {
@@ -353,6 +354,41 @@ a {
   font-size: clamp(1rem, 1.8vw, 1.2rem);
   line-height: 1.8;
   word-break: keep-all;
+}
+
+.project-period {
+  margin: 16px 0 0;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.detail-list {
+  max-width: 760px;
+  margin: 12px 0 0;
+  padding-left: 20px;
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+.detail-list li + li {
+  margin-top: 6px;
+}
+
+.detail-list-group-title {
+  display: block;
+  color: var(--text);
+}
+
+.detail-list-sublist {
+  margin: 4px 0 0;
+  padding-left: 20px;
+}
+
+.detail-list-sublist li + li {
+  margin-top: 4px;
 }
 
 .project-actions {
@@ -411,6 +447,27 @@ a {
   color: var(--muted);
   line-height: 1.8;
   word-break: keep-all;
+}
+
+.project-workflow-figure {
+  max-width: 900px;
+  margin: 0;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.project-workflow-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-workflow-figure figcaption {
+  padding: 14px 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
 }
 
 .project-feature-grid {
