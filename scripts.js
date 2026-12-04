@@ -201,23 +201,76 @@ const projectData = {
     number: "11",
     title: "제1금융권 A은행 통합 DW 구축",
     period: "2023년 5월 - 2024년 6월",
-    summary: "기존 타 DB와 함께 사용하던 업무를 Vertica로 통합해 대규모 통합 데이터 웨어하우스를 구축했습니다.",
-    tech: ["Vertica", "DW", "Linux", "Migration", "Shell Script"],
-    environment: "Vertica 중심 대규모 통합 데이터 웨어하우스 및 Linux 운영 환경입니다.",
-    role: ["기존 데이터와 대상을 Vertica 통합 DW로 이관", "이관 스크립트 및 검증 절차 운영", "통합 환경의 데이터베이스 상태와 조회 품질 점검"],
-    challenges: ["여러 기존 DB의 업무와 데이터 형식을 통합하는 이관 전략 수립", "대용량 데이터의 안정적 적재와 이관 후 정합성 검증"],
-    impact: "정확한 수치형 성과는 담당 범위와 지표 검증 후 반영할 예정입니다.",
+    summary: "분산 운영되던 이기종 DW 업무를 Vertica 통합 DW로 일원화하고, 클러스터를 18노드에서 54노드로 확장했습니다.",
+    tech: ["Vertica 12.0.4-29", "Linux", "54-node cluster", "ILM", "Data Masking", "Projection Tuning"],
+    environment: "Vertica 12.0.4-29 기반 통합 DW · 기존 18노드에서 54노드로 확장 · 대상 서버 RHEL 7.9 / 8.6",
+    role: [{
+      title: "이기종 DW 통합·업그레이드 및 대규모 클러스터 확장",
+      details: [
+        "기존 이기종 DW로 분산 운영되던 은행 핵심 분석 업무를 Vertica(12.0.4-29) 단일 통합 DW로 일원화 구축",
+        "통합 데이터 증가와 대규모 분석 워크로드 수용을 위해 클러스터를 18노드에서 54노드(3배 규모)로 확장하고 분산 아키텍처 최적화",
+      ],
+    }],
+    challenges: [{
+      title: "데이터 수명주기(ILM)·보안 및 쿼리 튜닝",
+      details: [
+        "데이터 보존 주기와 조회 빈도에 따른 ILM(Information Lifecycle Management) 정책 적용으로 스토리지 계층화 및 운영 효율화",
+        "금융권 컴플라이언스와 개인정보 보호 기준에 맞춘 데이터 마스킹(Data Masking) 체계 구현",
+        "핵심 분석 쿼리 및 Projection 튜닝 수행",
+      ],
+    }],
+    impact: [{
+      title: "핵심 성능 및 운영 개선 성과",
+      details: [
+        "메인 배치 수행 시간: 40분 → 8분(약 80% 단축, 5배 성능 향상)",
+        "이기종 DB 간 데이터 중복 관리와 분석 지연 문제를 통합 DW에서 해소하고, 54노드 확장으로 고동시성·대용량 쿼리 처리 안정성 확보",
+        "ILM과 데이터 마스킹 적용으로 금융권 데이터 거버넌스·보안 요건을 충족하고 스토리지 자원 운영 효율 개선",
+      ],
+    }],
+    workflowImage: {
+      src: "project_img/11.png",
+      alt: "18노드의 기존 이기종 Source DB를 Vertica 통합, ILM 정책, Data Masking, 분석 쿼리 튜닝을 거쳐 54노드 Vertica 12.0 Target DW로 전환하는 흐름도. 메인 배치 시간은 40분에서 8분으로 단축",
+      title: "DW Consolidation Workflow",
+      caption: "이기종 Source DB를 Vertica 통합 DW로 일원화하고, ILM·Data Masking·쿼리 튜닝을 적용해 18노드에서 54노드로 확장했습니다.",
+    },
   },
   "finance-project-one-b": {
     number: "10",
     title: "국내 주요 B은행 프로젝트 ONE 구축",
     period: "2022년 12월 - 2023년 4월",
-    summary: "통합 데이터 플랫폼 구축 사업에서 Vertica 기반 분석 DW를 구축했습니다.",
-    tech: ["Vertica", "DW", "Linux", "Shell Script"],
-    environment: "Vertica 기반 분석 데이터 웨어하우스와 Linux 운영 환경입니다.",
-    role: ["Vertica 분석 DW 신규 환경 구축 참여", "데이터 적재 및 기본 검증 수행", "운영 전 데이터베이스 상태 점검"],
-    challenges: ["대규모 분석 업무에 맞는 데이터베이스 환경 구성", "초기 적재와 분석 서비스 안정화"],
-    impact: "정확한 수치형 성과는 담당 범위와 지표 검증 후 반영할 예정입니다.",
+    summary: "사전 PoC로 기술 적합성과 안정성을 검증해 본 사업 수주에 연계하고, 컴퓨팅 리소스를 독립 확장할 수 있는 RHEL 8.4 / Vertica 12.0 기반 EON 모드 분석 DW를 구축했습니다.",
+    tech: ["RHEL 8.4", "Vertica 12.0", "EON Mode", "Python", "Management Console", "S3"],
+    environment: "RHEL 8.4 / Vertica 12.0 기반 EON 모드 클러스터 · 오브젝트 스토리지와 컴퓨트 자원을 분리한 아키텍처",
+    role: [{
+      title: "PoC 검증을 통한 사업 수주 및 EON 모드 구축",
+      details: [
+        "사전 PoC 수행으로 기술적 적합성과 안정성을 검증해 본 사업 수주에 연계",
+        "RHEL 8.4 / Vertica 12.0 환경에 스토리지·컴퓨트 분리(SC 분리) 아키텍처인 Vertica EON 모드 구축",
+        "클라우드 이코노믹스의 종적 워크로드 요구에 대응해 컴퓨팅 리소스만 독립적으로 확장할 수 있는 아키텍처 적용",
+      ],
+    }],
+    workflowImage: {
+      src: "project_img/10.png",
+      alt: "여러 Vertica 노드가 각각 로컬 depot을 보유하고, 공통 스토리지(Communal Storage)에 연결되는 EON Mode 아키텍처",
+      title: "EON Mode Architecture",
+      caption: "컴퓨팅 리소스와 공통 스토리지를 분리해 워크로드 요구에 따라 컴퓨팅 리소스만 독립적으로 확장할 수 있습니다.",
+    },
+    challenges: [{
+      title: "모니터링 자동화 및 물리 구조·용량 진단 체계 구성",
+      details: [
+        "스토리지 사용량 점검 및 추이 추적을 위한 Python 기반 모니터링 코드 작성·활용",
+        "Vertica Management Console(MC)을 활용해 클러스터 전반의 리소스·상태·성능 모니터링 체계 운영",
+        "테이블·프로젝션 용량 및 물리 속성 점검 쿼리를 구축하고 점검 지표 표준화",
+      ],
+    }],
+    impact: [{
+      title: "핵심 사업 및 운영 개선 성과",
+      details: [
+        "PoC 단계에서 요구사항과 아키텍처를 검증해 본 구축 사업 수주 달성",
+        "EON 모드와 Python·MC 기반 모니터링을 결합해 오브젝트 스토리지(S3 등) 중심 환경의 용량·상태를 상시 가시화",
+        "용량·분산·통계 지표를 통합 점검해 미최적 프로젝션, 미갱신 통계, 불균형 분산 등 잠재 병목을 사전에 식별할 기반 마련",
+      ],
+    }],
   },
   "telecom-migdb": {
     number: "09",
