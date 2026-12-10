@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="AWS Certified Solutions Architect - Associate (SAA-C03) 시험 준비를 위한 개인 학습 사이트."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>AWS Certification Study | JIN</title>
+    <link rel="icon" type="image/png" href="logo/jin_logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="wordmark" href="index.html#home" aria-label="JIN 홈">
+          <img src="logo/jin_logo.png" alt="" />
+        </a>
+        <details class="connect-menu">
+          <summary class="connect-trigger" aria-label="Connect by email">
+            <svg class="connect-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <rect x="2.5" y="4" width="15" height="12" rx="1.5"></rect>
+              <path d="m3.5 5 6.5 5.5L16.5 5"></path>
+            </svg>
+            <span>CONNECT</span>
+          </summary>
+          <div class="connect-popup">
+            <span class="popup-label">GET IN TOUCH</span>
+            <a href="mailto:wjdtnvksek98@gmail.com">wjdtnvksek98@gmail.com</a>
+          </div>
+        </details>
+      </header>
+
+      <main class="project-detail">
+        <a class="project-back" href="index.html#tab-experiments">← Personal projects</a>
+        <header class="project-hero">
+          <p class="project-kicker">PERSONAL PROJECT · EXAM PREPARATION</p>
+          <h1 class="project-title">AWS Certification Study</h1>
+          <p class="project-lead">
+            AWS Certified Solutions Architect – Associate(SAA-C03) 시험 준비를 위해
+            직접 구성한 학습용 문제 세트를 기반으로 만든 개인 학습 사이트입니다.
+          </p>
+          <ul class="project-tech-list" aria-label="Project topics">
+            <li>AWS SAA-C03</li>
+            <li>Practice Tests</li>
+            <li>Progress Tracking</li>
+            <li>Wrong-answer Review</li>
+          </ul>
+        </header>
+
+        <section class="project-section" aria-labelledby="aws-test-overview-title">
+          <h2 id="aws-test-overview-title">Project overview</h2>
+          <p>
+            여러 문제 데이터 파일을 파트별 연습 흐름으로 구성해 원하는 범위부터 학습하고,
+            풀이 진행 상황을 저장해 이어서 풀 수 있도록 만들었습니다.
+            오답을 모아 다시 확인할 수 있어 반복 학습과 취약 영역 점검에 활용합니다.
+          </p>
+        </section>
+
+        <section class="project-section" aria-labelledby="aws-test-features-title">
+          <h2 id="aws-test-features-title">Key features</h2>
+          <div class="project-feature-grid">
+            <article class="project-feature">
+              <h3>Part-based practice</h3>
+              <p>메인 화면에서 Part 1 등 원하는 파트를 선택해 모의고사 방식으로 문제를 풉니다.</p>
+            </article>
+            <article class="project-feature">
+              <h3>Full mock exam</h3>
+              <p>전체 시험 범위의 모의고사와 Part 1~3별 연습을 제공합니다.</p>
+            </article>
+            <article class="project-feature">
+              <h3>Exam overview</h3>
+              <p>시험개요 화면에서 시험 형식과 준비에 필요한 기본 정보를 확인합니다.</p>
+            </article>
+            <article class="project-feature">
+              <h3>Saved progress</h3>
+              <p>메인 화면의 보러가기를 눌러 파트별 진행률, 정답률과 현재까지의 풀이 현황을 확인하고 이어서 풉니다.</p>
+            </article>
+            <article class="project-feature">
+              <h3>Wrong-answer review</h3>
+              <p>진행 현황에서 오답확인을 눌러 틀린 문제와 선택한 답·정답을 다시 확인합니다.</p>
+            </article>
+            <article class="project-feature">
+              <h3>Official exam information</h3>
+              <p>메인 화면의 시험정보를 누르면 최신 AWS 자격증 안내 페이지로 이동합니다.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="project-section" aria-labelledby="aws-test-readme-title">
+          <h2 id="aws-test-readme-title">README overview</h2>
+          <p>
+            Python으로 만든 로컬 웹 기반 퀴즈 앱입니다. 웹 UI에서 전체 모의고사와 Part별 연습을 진행하고,
+            오답 노트와 점수 기록을 저장해 복습할 수 있습니다. CLI 실행도 지원합니다.
+          </p>
+
+          <div class="project-screen-group">
+            <h3>Project structure</h3>
+            <pre class="project-readme-code"><code>app.py             # 문제 파싱 및 CLI 로직
+web_app.py         # 메인 웹앱
+dump/              # 로컬 문제 데이터 (Git 업로드 제외)
+tests/             # 검증용 테스트
+run_web.bat        # Windows 웹앱 실행
+run_exam.bat       # CLI 실행</code></pre>
+          </div>
+
+          <div class="project-screen-group">
+            <h3>Run locally on Windows</h3>
+            <ol class="detail-list">
+              <li>가상환경을 만들고 의존성을 설치합니다.</li>
+              <li>웹앱을 실행한 뒤 브라우저에서 로컬 주소를 엽니다.</li>
+            </ol>
+            <pre class="project-readme-code"><code>python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python web_app.py
+
+http://127.0.0.1:5000</code></pre>
+          </div>
+
+          <div class="project-screen-group">
+            <h3>Web routes</h3>
+            <ul class="detail-list">
+              <li><code>/</code> — 메인 페이지</li>
+              <li><code>/quiz</code> — 시험 문제</li>
+              <li><code>/wrong-notes</code> — 오답 노트</li>
+              <li><code>/score-history</code> — 점수 기록</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="project-section" aria-labelledby="aws-test-screens-title">
+          <h2 id="aws-test-screens-title">Product screens</h2>
+          <div class="project-screen-group project-screen-group-dashboard">
+            <h3>Main dashboard</h3>
+            <div class="project-gallery-grid">
+              <figure class="project-screenshot">
+                <img
+                  src="aws_ui/main.png"
+                  alt="AWS SAA-C03 학습 사이트 대시보드. 파트별 문제 풀이, 오답 확인, 시험 정보 메뉴와 진행 현황을 보여줍니다."
+                  loading="lazy"
+                />
+                <figcaption>
+                  Part별 모의고사 시작, 풀이 현황 확인, 시험개요 보기 및 AWS 공식 시험 페이지 이동 메뉴를 제공합니다.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="project-screen-group">
+            <h3>Mock exam</h3>
+            <div class="project-gallery-grid">
+              <figure class="project-screenshot">
+                <img
+                  src="aws_ui/test1.png"
+                  alt="문항 내용이 가려진 AWS SAA-C03 모의고사 풀이 화면"
+                  loading="lazy"
+                />
+                <figcaption>
+                  메인 화면에서 Part 버튼을 선택하면 모의고사 풀이 화면으로 이동합니다. 답안을 제출하고 이전·다음 문제를 탐색하거나 풀이 진행 상황을 저장할 수 있습니다.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="project-screen-group">
+            <h3>Progress</h3>
+            <div class="project-gallery-grid">
+              <figure class="project-screenshot">
+                <img
+                  src="aws_ui/progress.png"
+                  alt="파트별 이어 풀기, 진행률과 정답률, 오답 확인 및 풀이 이력을 제공하는 학습 기록 화면"
+                  loading="lazy"
+                />
+                <figcaption>
+                  메인 화면의 <strong>보러가기</strong>에서 현재까지 푼 문제의 위치·진행률·정답률을 확인합니다.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="project-screen-group">
+            <h3>Wrong-answer review</h3>
+            <div class="project-gallery-grid">
+              <figure class="project-screenshot">
+                <img
+                  src="aws_ui/incorrect.png"
+                  alt="문항 내용이 가려진 오답 확인 화면. 사용자가 선택한 답과 정답 표시를 보여줍니다."
+                  loading="lazy"
+                />
+                <figcaption>
+                  진행 현황 화면의 <strong>오답확인</strong> 버튼에서 틀린 문제를 모아 보고, 각 문제의 선택 답과 정답을 비교해 복습합니다.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="project-screen-group">
+            <h3>Exam overview</h3>
+            <div class="project-gallery-grid">
+              <figure class="project-screenshot">
+                <img
+                  src="aws_ui/exam_info.png"
+                  alt="AWS SAA-C03 시험 개요 정보를 안내하는 사이트 모달 화면"
+                  loading="lazy"
+                />
+                <figcaption>
+                  메인 화면의 <strong>시험개요</strong> 버튼에서 시험 정보를 확인합니다. 최신 기준은 AWS 공식 자격증 안내에서 확인할 수 있습니다.
+                </figcaption>
+              </figure>
+            </div>
+            <p>
+              메인 화면의 <strong>시험정보</strong> 버튼은 AWS 공식 자격증 안내 페이지로 연결됩니다:
+              <a href="https://aws.amazon.com/ko/certification/" target="_blank" rel="noopener noreferrer">https://aws.amazon.com/ko/certification/</a>
+            </p>
+          </div>
+          <div class="project-screen-group">
+            <h3>Official certification information</h3>
+            <div class="project-gallery-grid">
+              <figure class="project-screenshot">
+                <img
+                  src="aws_ui/exam_site.png"
+                  alt="AWS 공식 자격증 안내 페이지"
+                  loading="lazy"
+                />
+                <figcaption>
+                  시험정보 버튼에서 AWS 공식 자격증 안내 페이지를 엽니다.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="project-section" aria-labelledby="aws-test-notice-title">
+          <h2 id="aws-test-notice-title">Usage notice</h2>
+          <p>
+            AWS 및 SAA-C03는 해당 권리자의 상표이며, 이 개인 학습 프로젝트는 AWS와 제휴하거나
+            공식 승인을 받은 서비스가 아닙니다. 문제 데이터의 이용은 원본 배포처의 라이선스와
+            이용 조건을 따르며, 이 페이지에는 문제나 해설 원문을 제공하지 않습니다.
+          </p>
+        </section>
+      </main>
+    </div>
+    <footer class="site-footer">© 2026 JIN PORTFOLIO. All rights reserved.</footer>
+  </body>
+</html>

@@ -498,6 +498,24 @@ a {
   word-break: keep-all;
 }
 
+.project-readme-code {
+  max-width: 900px;
+  margin: 14px 0 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  line-height: 1.7;
+  white-space: pre;
+}
+
+.project-readme-code code {
+  font: inherit;
+}
+
 .project-screen-group + .project-screen-group {
   margin-top: 30px;
 }
