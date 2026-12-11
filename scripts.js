@@ -99,9 +99,9 @@ const projectData = {
     environment: "기존 환경: Red Hat 7.5 / Vertica 12.0 · 신규 서울 리전 환경: Amazon Linux 2023 / Vertica 25.1",
     workflowImage: {
       src: "project_img/14.png",
-      alt: "Red Hat 7.5와 Vertica 12.0의 기존 클러스터에서 AWS Marketplace Vertica MC로 서울 리전에 Amazon Linux 2023과 Vertica 25.1 신규 클러스터를 구축하고, SQL 스크립트로 메타데이터를 적용한 뒤 Connect & Export To Vertica로 데이터를 직접 병렬 이관하는 흐름도",
+      alt: "기존 해외 Region의 Red Hat 7.5 / Vertica 12.0 AS-IS 클러스터에서 서울 Region의 Amazon Linux 2023 / Vertica 25.1 TO-BE 클러스터로 메타데이터를 적용하고, AS-IS에서 Connect & Export To Vertica를 실행해 데이터를 직접 병렬 이관하는 흐름도",
       title: "Migration Workflow",
-      caption: "서울 리전에 신규 Vertica 클러스터와 MC를 구축한 뒤, SQL 스크립트로 메타데이터·운영 정책을 적용하고 Connect & Export To Vertica로 필요한 데이터를 직접 이관했습니다.",
+      caption: "서울 리전에 신규 Vertica 클러스터와 MC를 구축하고 메타데이터·운영 정책을 적용했습니다. Connect & Export To Vertica 명령은 AS-IS에서 실행해 필요한 데이터를 Target으로 직접 이관했습니다.",
     },
     role: [{
       title: "클라우드 리전 마이그레이션 및 신규 구축",
@@ -114,7 +114,7 @@ const projectData = {
     challenges: [{
       title: "Connect & Export To Vertica 기반 선별적 데이터 이관",
       details: [
-        "중간 스테이징 파일(CSV/Parquet Export 후 COPY 적재) 없이 대상(Target) 클러스터에서 소스(Source) 클러스터로 직접 쿼리를 실행해 네트워크로 병렬 적재",
+        "Connect & Export To Vertica 명령을 AS-IS 클러스터에서 실행해 필요한 데이터를 신규 Target 클러스터로 네트워크 직접 병렬 전송",
         "불필요한 과거·더미 데이터를 제외하고 유효 운영 데이터만 선별 이관하여 이관 리드타임 단축 및 신규 스토리지 점유율 최적화",
       ],
     }],
@@ -276,34 +276,132 @@ const projectData = {
     number: "09",
     title: "국내 통신사 A사 Vertica MIGDB 전환",
     period: "2023년 2월",
-    summary: "기존 데이터를 Vertica 신규 DB로 이관해 분석 업무 성능을 개선했습니다.",
-    tech: ["Vertica", "Migration", "Linux", "Tuning"],
-    environment: "Vertica 신규 MIGDB와 기존 데이터 소스 간 이관 및 검증 환경입니다.",
-    role: ["기존 데이터의 신규 Vertica DB 이관", "데이터 적재 및 정합성 검증", "이관 후 조회 및 기본 운영 상태 점검"],
-    challenges: ["기존 데이터와 신규 DB 간 호환성 검토", "이관 후 분석 조회가 안정적으로 수행되도록 검증"],
-    impact: "정확한 수치형 성과는 담당 범위와 지표 검증 후 반영할 예정입니다.",
+    summary: "RHEL 8.4 / Vertica 10.1.1-19 기반 개발계를 신규 구축하고, CONNECT & COPY 방식으로 개발·검증에 필요한 핵심 데이터 50TB를 직접 이관했습니다.",
+    tech: ["RHEL 8.4", "Vertica 10.1.1-19", "CONNECT & COPY", "Metadata Migration", "50TB Data Migration"],
+    environment: "신규 개발계: RHEL 8.4 / Vertica 10.1.1-19 · 구운영계에서 개발·검증용 메타데이터와 선별 데이터 50TB를 이관했습니다.",
+    workflowImage: {
+      src: "project_img/9.png",
+      alt: "Source DB의 RHEL 8.4 / Vertica 10.1에서 필요한 데이터를 선별하고, 동일 버전으로 구축한 Target DB에서 CONNECT TO VERTICA와 COPY FROM VERTICA를 실행해 데이터를 직접 이관하는 흐름도",
+      title: "Target-side CONNECT & COPY Workflow",
+      caption: "9번은 Target DB에서 CONNECT TO VERTICA로 Source DB에 접속한 뒤 COPY FROM VERTICA를 실행해 데이터를 가져옵니다. 중간 파일 없이 필요한 데이터 50TB를 직접 이관했습니다.",
+    },
+    role: [{
+      title: "개발계 신규 구축 및 메타데이터·환경 설정 이관",
+      details: [
+        "RHEL 8.4 / Vertica 10.1.1-19 기반 개발계 클러스터 신규 구축",
+        "구운영계에서 Schema, User, Role, ConfigurationParameter 등 핵심 메타데이터와 운영 파라미터를 추출·적용해 개발 환경 표준화",
+      ],
+    }],
+    challenges: [{
+      title: "CONNECT & COPY 기반 50TB 선별 데이터 직접 이관",
+      details: [
+        "구운영계 전체가 아닌 개발·검증에 필요한 핵심 데이터 50TB를 선별 이관",
+        "CONNECT TO VERTICA, COPY FROM VERTICA, DISCONNECT 명령을 Source가 아닌 Target DB에서 실행해 중간 파일 없이 데이터를 직접 가져오는 파이프라인 구성",
+        "Target DB에서 Source 접속: CONNECT TO VERTICA [target db] USER vertica PASSWORD '[password]!' ON '[ip]', 5433;",
+        "Target DB에서 Source 테이블 복사: COPY [schema_name].[table_name] FROM VERTICA [target db].[schema_name].[table_name];",
+        "Target DB에서 연결 종료: DISCONNECT [target db];",
+      ],
+    }],
+    impact: [{
+      title: "핵심 성능 및 운영 개선 성과",
+      details: [
+        "필수 50TB만 선별 이관해 이관 소요 시간과 개발계 스토리지 점유를 효율화",
+        "CONNECT ~ COPY ~ DISCONNECT 직접 전송으로 스테이징 파일 생성·적재에 따르는 디스크 I/O와 중간 관리 오버헤드 절감",
+        "구운영계와 동일한 Schema·권한·파라미터 환경을 개발계에 반영해 개발·테스트 정합성과 운영 안정성 확보",
+      ],
+    }],
   },
   "public-dw-a": {
     number: "08",
     title: "공공기관 A DW 구축",
     period: "2023년 2월",
-    summary: "공공 데이터를 통합 관리하고 분석을 지원하는 Vertica DW를 구축했습니다.",
-    tech: ["Vertica", "DW", "Linux"],
-    environment: "Vertica 기반 공공 데이터 통합 및 분석 DW 환경입니다.",
-    role: ["Vertica DW 구축 및 기본 데이터베이스 구성", "데이터 적재 대상 검토 및 이관", "조회 및 운영 상태 검증"],
-    challenges: ["다양한 공공 업무 데이터를 통합 관리할 구조 검토", "신규 구축 후 안정적인 분석 환경 확보"],
-    impact: "정확한 수치형 성과는 담당 범위와 지표 검증 후 반영할 예정입니다.",
+    summary: "Ubuntu 20.04.4 / Vertica 12.0.2-1 환경을 신규 구축하고, 개발자·운영자용 가이드와 지속적인 기술지원을 제공해 운영 기반을 마련했습니다.",
+    tech: ["Ubuntu 20.04.4", "Vertica 12.0.2-1", "JDBC / ODBC", "Connect & Copy", "CopyCluster", "TLS", "ResourcePool"],
+    environment: "Ubuntu 20.04.4 / Vertica 12.0.2-1 기반 공공 데이터 DW 환경을 구축하고 개발·운영 가이드 문서를 전달했습니다.",
+    role: [{
+      title: "신규 구축 및 개발·운영 가이드 전달",
+      details: [
+        "Ubuntu 20.04.4 / Vertica 12.0.2-1 환경 구축",
+        "개발자와 운영자가 활용할 수 있도록 데이터베이스 개발 및 운영 가이드 문서 작성·전달",
+      ],
+    }],
+    challenges: [
+      {
+        title: "계정·권한 및 적재 파이프라인 가이드",
+        details: [
+          "Schema·User·Role 생성 및 권한 부여 절차 지원",
+          "Connect + Copy/Export, CopyCluster를 활용한 적재 방법 안내",
+          "JDBC 적재 및 MaxClientSessions 설정 가이드 제공",
+        ],
+      },
+      {
+        title: "접속·스토리지 이슈 대응",
+        details: [
+          "ODBC/JDBC LoadBalance 설정 가이드 제공",
+          "Location 오류 시 CREATE LOCATION 및 권한(GRANT) 부여를 통한 COPY 수행 지원",
+        ],
+      },
+      {
+        title: "시스템·보안·성능 설정",
+        details: [
+          "OS Swap 설정 가이드 제공",
+          "쿼리·워크로드 튜닝을 위한 ResourcePool 설정 작업",
+          "보안 강화를 위한 TLS 작업 수행",
+        ],
+      },
+    ],
+    impact: [{
+      title: "핵심 운영 및 기술지원 성과",
+      details: [
+        "구축 이후 지속적인 기술지원과 가이드 제공으로 개발·운영 인력의 실무 혼선을 해소하고 자립 운영 기반 마련",
+        "LoadBalance, MaxClientSessions, Storage Location 권한 등 접속·적재 관련 운영 이슈 대응 지원",
+        "TLS 보안 강화 및 ResourcePool 설정 등 환경 고도화 요구를 지원해 운영 안정성 확보",
+      ],
+    }],
   },
   "marketing-eon-rebuild": {
     number: "07",
     title: "글로벌 유통·마케팅 A사 Vertica EON 모드 재구축",
     period: "2022년 11월",
-    summary: "글로벌 유통·마케팅 데이터 분석을 위해 SC 분리 아키텍처 기반 EON 모드로 재구축했습니다.",
-    tech: ["Vertica", "EON Mode", "Linux", "Storage Container"],
-    environment: "Subcluster 분리 구조를 기반으로 한 Vertica EON Mode 환경입니다.",
-    role: ["EON Mode 재구축 및 SC 분리 환경 구성", "데이터베이스 및 스토리지 연동 검토", "재구축 후 운영 및 조회 상태 점검"],
-    challenges: ["기존 환경을 EON Mode의 SC 분리 구조로 전환", "데이터와 연산 분리에 따른 안정적인 운영 구성"],
-    impact: "정확한 수치형 성과는 담당 범위와 지표 검증 후 반영할 예정입니다.",
+    summary: "Vertica 9.3에서 12.0으로 업그레이드하고 AWS Marketplace Vertica AMI와 Management Console(MC)을 기반으로 신규 클러스터를 구축한 뒤, MC REVIVE를 활용해 운영 환경을 전환했습니다.",
+    tech: ["Vertica 9.3 → 12.0", "AWS Marketplace Vertica AMI", "Management Console (MC)", "EON Mode", "REVIVE", "Communal Storage"],
+    environment: "기존 Vertica 9.3 환경을 12.0으로 업그레이드하고, AWS Marketplace Vertica AMI를 활용한 신규 EON Mode 클러스터와 MC 기반 운영 환경을 구성했습니다.",
+    workflowImage: {
+      src: "project_img/7.png",
+      alt: "Amazon Linux 2023 기반 AS-IS Vertica 9.3을 12.0으로 업그레이드하고, AWS Marketplace Vertica MC로 구축한 TO-BE Vertica 12.0 클러스터에 REVIVE로 연결·전환하는 흐름도",
+      title: "Upgrade & REVIVE Workflow",
+      caption: "기존 Vertica 9.3을 12.0으로 업그레이드한 뒤 AWS Marketplace Vertica MC로 신규 클러스터를 구축하고, REVIVE를 통해 데이터 전체 복사 없이 신규 운영 클러스터로 연결·전환했습니다.",
+    },
+    role: [
+      {
+        title: "DB 버전 업그레이드 및 AWS Marketplace 기반 신규 클러스터 구축",
+        details: [
+          "기존 운영 중인 Vertica DB를 9.3에서 12.0 버전으로 업그레이드",
+          "AWS Marketplace Vertica AMI를 활용해 Management Console(MC)을 세팅하고 신규 DB 클러스터 구축",
+        ],
+      },
+      {
+        title: "Vertica MC 기반 REVIVE 수행 및 운영 전환",
+        details: [
+          "업그레이드 완료 후 Vertica Management Console(MC)의 REVIVE 기능을 활용해 신규 운영 환경으로 DB REVIVE 수행",
+          "공유 스토리지(Communal Storage)의 데이터와 카탈로그 정보를 바탕으로 신규 클러스터에 데이터베이스 연결·복구",
+        ],
+      },
+    ],
+    challenges: [{
+      title: "Vertica REVIVE 개요",
+      details: [
+        "EON Mode에서 공유 스토리지에 저장된 데이터와 메타데이터·카탈로그를 활용해 새 클러스터에 데이터베이스를 복구하는 기능",
+        "데이터를 처음부터 다시 적재하거나 전체 백업 파일을 복사하지 않고 신규 클러스터로 복구 가능",
+      ],
+    }],
+    impact: [{
+      title: "핵심 성과",
+      details: [
+        "Vertica 9.3에서 12.0으로 업그레이드하고 AWS AMI·MC 기반 신규 운영 환경으로 전환해 클라우드 운영 표준화와 관리 편의성 확보",
+        "REVIVE로 대용량 데이터 재적재 과정을 생략해 신규 운영 클러스터로 신속히 전환·복구할 기반 마련",
+      ],
+    }],
   },
   "tertiary-hospital-a": {
     number: "06",
